@@ -2,7 +2,7 @@
 
 [Add to Morphe Manager](https://morphe.software/add-source?github=paparei/qq-english-patches), choose your stock QQ **9.3.95** APK (version code **17218**), and enable **English UI**. The bundle does not contain QQ. It replaces plain default string resources; hardcoded text and web pages can remain Chinese. Back up local chats before replacing an existing install: Morphe signs the patched APK with a different key.
 
-The original **Slim QQ** patch below targets **9.3.75** only.
+**Slim QQ** supports **9.3.75** and **9.3.95**. On 9.3.95, select it alone or alongside **English UI**. Deselect Slim QQ if you only want translations.
 
 ## ❓ About
 
@@ -26,7 +26,7 @@ Add this repo to Morphe Manager: https://github.com/paparei/qq-english-patches
 ## 🩹 Patches list
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.1.0](https://github.com/paparei/qq-english-patches/releases/tag/v1.1.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;2 patches total
+> **[v1.2.0](https://github.com/paparei/qq-english-patches/releases/tag/v1.2.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;2 patches total
 <details open>
 <summary>📦 QQ&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
 <br>

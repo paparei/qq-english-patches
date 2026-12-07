@@ -3,7 +3,7 @@ group = "app.lostprc"
 patches {
     about {
         name = "QQ English Patches"
-        description = "English UI for QQ 9.3.95 and Slim QQ for 9.3.75"
+        description = "English UI for QQ 9.3.95 and Slim QQ for 9.3.75 and 9.3.95"
         source = "git@github.com:paparei/qq-english-patches.git"
         author = "paparei, LostPRC"
         contact = "na"

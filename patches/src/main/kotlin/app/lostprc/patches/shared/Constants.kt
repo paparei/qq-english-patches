@@ -13,6 +13,7 @@ object Constants {
         targets = listOf(
             // Version the patches were developed against (versionCode 16580, arm64-v8a).
             AppTarget(version = "9.3.75"),
+            AppTarget(version = "9.3.95"),
         ),
     )
 

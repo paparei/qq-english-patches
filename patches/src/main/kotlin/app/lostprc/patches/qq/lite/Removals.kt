@@ -34,6 +34,7 @@ internal val GAME_CENTER = RemovalGroup(
         "assets/mini/",
         "assets/minigame/",
         "assets/wxa_dynamic_pkg_release_arm64-v8a-4.2.7-1075-release.zip",
+        "assets/wxa_dynamic_pkg_release_arm64-v8a-4.3.0-145-release.zip",
     ),
     manifestComponents = setOf(
         "com.tencent.mobileqq.gamecenter.yungame.YunGameService",
