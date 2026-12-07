@@ -1,24 +1,30 @@
 package app.lostprc.extension;
 
-import android.net.Uri;
+import android.content.ContextWrapper;
+import android.content.Intent;
 
 import junit.framework.TestCase;
 
 public final class GoogleTranslateTest extends TestCase {
-    public void testOnlySelectionIsEncodedAsOneQueryValue() {
-        String text = " 你\n&tl=de+#%20/ ";
-        Uri uri = GoogleTranslate.translationUri(text);
-        assertEquals("https://translate.google.com/?sl=auto&tl=en&text="
-                + "%20%E4%BD%A0%0A%26tl%3Dde%2B%23%2520%2F%20&op=translate", uri.toString());
-        assertEquals(text, uri.getQueryParameter("text"));
-        assertTrue(GoogleTranslate.isTranslatePage(uri));
-    }
-
-    public void testUnrelatedPagesCannotReplaceTranslator() {
-        for (String url : new String[] {"http://translate.google.com/", "https://translate.google.com.evil.test/",
-                "https://translate.google.com@evil.test/", "https://translate.google.com:8443/",
-                "https://translate.google.com/elsewhere", "intent://translate.google.com/", "file:///"}) {
-            assertFalse(url, GoogleTranslate.isTranslatePage(Uri.parse(url)));
+    public void testOpenTargetsOnlyGoogleTranslateWithOriginalReadOnlyText() {
+        String text = "  你好\nhttps://example.invalid/?a=b  ";
+        class Receiver extends ContextWrapper {
+            Intent launched;
+            Receiver() { super(null); }
+            @Override public void startActivity(Intent intent) {
+                assertNull("Only one launch is allowed", launched);
+                launched = intent;
+            }
         }
+        Receiver context = new Receiver();
+        GoogleTranslate.open(context, text);
+        Intent intent = context.launched;
+        assertNotNull(intent);
+        assertEquals("com.google.android.apps.translate", intent.getPackage());
+        assertEquals(Intent.ACTION_PROCESS_TEXT, intent.getAction());
+        assertEquals("text/plain", intent.getType());
+        assertEquals(text, intent.getCharSequenceExtra(Intent.EXTRA_PROCESS_TEXT));
+        assertTrue(intent.getBooleanExtra(Intent.EXTRA_PROCESS_TEXT_READONLY, false));
+        assertTrue((intent.getFlags() & Intent.FLAG_ACTIVITY_NEW_TASK) != 0);
     }
 }
