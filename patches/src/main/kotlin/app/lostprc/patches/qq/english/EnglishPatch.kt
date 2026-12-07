@@ -15,6 +15,7 @@ val englishPatch = resourcePatch(
     default = false,
 ) {
     compatibleWith(COMPATIBILITY_QQ_ENGLISH)
+    dependsOn(feedsTitlesPatch)
 
     execute {
         val translations = Properties().apply {

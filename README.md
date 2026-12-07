@@ -4,7 +4,7 @@
 
 **Slim QQ** supports **9.3.75** and **9.3.95**. On 9.3.95, select it alone or alongside **English UI**. Deselect Slim QQ if you only want translations.
 
-For chat messages, install the Google Translate Android app and enable the optional Google Translate patch when patching QQ 9.3.95. Long-press a text message and choose the Google option beside QQ's Translate. Only the selected text is passed to the Google app, and only when you tap that option.
+For chat messages, enable **Google Translate**. Long-press text, tap **Google Translate**, and confirm to send the selected text to Google's translation website. The translation opens in a dialog over your QQ chat; the Google Translate app is not needed. An internet connection is required.
 
 ## ❓ About
 
@@ -28,7 +28,7 @@ Add this repo to Morphe Manager: https://github.com/paparei/qq-english-patches
 ## 🩹 Patches list
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.3.0](https://github.com/paparei/qq-english-patches/releases/tag/v1.3.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;3 patches total
+> **[v1.4.0](https://github.com/paparei/qq-english-patches/releases/tag/v1.4.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;3 patches total
 <details open>
 <summary>📦 QQ&nbsp;&nbsp;•&nbsp;&nbsp;3 patches</summary>
 <br>
@@ -43,7 +43,7 @@ Add this repo to Morphe Manager: https://github.com/paparei/qq-english-patches
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
 | [English UI](#english-ui) | Replaces QQ's Chinese UI strings with English translations. |  |
-| [Google Translate](#google-translate) | Adds Google Translate alongside QQ's Translate action in the text message menu. |  |
+| [Google Translate](#google-translate) | Adds a text message menu action that asks before sending selected text to the Google Translate website in a QQ dialog. |  |
 | [Slim QQ](#slim-qq) | Reproduces the QQ Lite build: removes game center / mini games, Super QQ Show (ZPlan, UE4, Filament), crash/monitoring native libraries and other bundled extras, together with their AndroidManifest components. | • Remove game center<br>• Remove Super QQ Show<br>• Remove telemetry libraries<br>• Remove miscellaneous extras |
 
 </details>

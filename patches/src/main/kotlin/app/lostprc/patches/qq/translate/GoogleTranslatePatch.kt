@@ -26,7 +26,7 @@ private fun MutableMethod.anchor(reference: String): Int {
 @Suppress("unused")
 val googleTranslatePatch = bytecodePatch(
     name = "Google Translate",
-    description = "Adds Google Translate alongside QQ's Translate action in the text message menu.",
+    description = "Adds a text message menu action that asks before sending selected text to the Google Translate website in a QQ dialog.",
     default = false,
 ) {
     compatibleWith(COMPATIBILITY_QQ_ENGLISH) // Only the inspected QQ 9.3.95 layout.
