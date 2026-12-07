@@ -26,7 +26,7 @@ Add this repo to Morphe Manager: https://github.com/paparei/qq-english-patches
 ## 🩹 Patches list
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.2.0](https://github.com/paparei/qq-english-patches/releases/tag/v1.2.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;2 patches total
+> **[v1.2.1](https://github.com/paparei/qq-english-patches/releases/tag/v1.2.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;2 patches total
 <details open>
 <summary>📦 QQ&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
 <br>
