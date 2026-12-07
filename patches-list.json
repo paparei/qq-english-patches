@@ -1,10 +1,37 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.2.1",
+  "version": "1.3.0",
   "patches": [
     {
       "name": "English UI",
       "description": "Replaces QQ's Chinese UI strings with English translations.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.tencent.mobileqq",
+          "name": "QQ",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#12B7F5",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "9.3.95",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Google Translate",
+      "description": "Adds Google Translate alongside QQ's Translate action in the text message menu.",
       "default": false,
       "category": null,
       "compatiblePackages": [
