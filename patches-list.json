@@ -1,7 +1,34 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "patches": [
+    {
+      "name": "English UI",
+      "description": "Replaces QQ's Chinese UI strings with English translations.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.tencent.mobileqq",
+          "name": "QQ",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#12B7F5",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "9.3.95",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
     {
       "name": "Slim QQ",
       "description": "Reproduces the QQ Lite build: removes game center / mini games, Super QQ Show (ZPlan, UE4, Filament), crash/monitoring native libraries and other bundled extras, together with their AndroidManifest components.",

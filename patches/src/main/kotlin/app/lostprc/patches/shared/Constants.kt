@@ -15,4 +15,13 @@ object Constants {
             AppTarget(version = "9.3.75"),
         ),
     )
+
+    // QQ uses version-specific resource names. Only advertise the build used for translation.
+    val COMPATIBILITY_QQ_ENGLISH = Compatibility(
+        name = "QQ",
+        packageName = "com.tencent.mobileqq",
+        apkFileType = ApkFileType.APK,
+        appIconColor = 0x12B7F5,
+        targets = listOf(AppTarget(version = "9.3.95")),
+    )
 }

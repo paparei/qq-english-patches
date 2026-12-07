@@ -1,7 +1,8 @@
-# QQ Lite Patches
+# QQ English Patches
 
-Morphe patches that turn the stock **QQ 9.3.75** (`com.tencent.mobileqq`, versionCode 16580, arm64-v8a)
-into a slim build matching the `QQ_9.3.75_LITE.apk` reference build.
+[Add to Morphe Manager](https://morphe.software/add-source?github=paparei/qq-english-patches), choose your stock QQ **9.3.95** APK (version code **17218**), and enable **English UI**. The bundle does not contain QQ. It replaces plain default string resources; hardcoded text and web pages can remain Chinese. Back up local chats before replacing an existing install: Morphe signs the patched APK with a different key.
+
+The original **Slim QQ** patch below targets **9.3.75** only.
 
 ## ❓ About
 
@@ -16,29 +17,30 @@ The patch comes from diffing the original APK against the lite APK:
 
 ### How to use these patches
 
-Add this repo to Morphe Manager: https://github.com/LostPRC/qq-lite-patches
+Add this repo to Morphe Manager: https://github.com/paparei/qq-english-patches
 
-<a href="https://morphe.software/add-source?github=LostPRC/qq-lite-patches">
+<a href="https://morphe.software/add-source?github=paparei/qq-english-patches">
   <img src=".github/assets/add-to-morphe.svg" alt="Add to Morphe" height="48">
 </a>
 
 ## 🩹 Patches list
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.0.0](https://github.com/LostPRC/qq-lite-patches/releases/tag/v1.0.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;1 patches total
+> **[v1.1.0](https://github.com/paparei/qq-english-patches/releases/tag/v1.1.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;2 patches total
 <details open>
-<summary>📦 QQ&nbsp;&nbsp;•&nbsp;&nbsp;1 patch</summary>
+<summary>📦 QQ&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
 <br>
 
 **Package name:** `com.tencent.mobileqq`
 
 **🎯 Supported versions:**
 
-| 9.3.75 |
+| 9.3.95 |
 | :---: |
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
+| [English UI](#english-ui) | Replaces QQ's Chinese UI strings with English translations. |  |
 | [Slim QQ](#slim-qq) | Reproduces the QQ Lite build: removes game center / mini games, Super QQ Show (ZPlan, UE4, Filament), crash/monitoring native libraries and other bundled extras, together with their AndroidManifest components. | • Remove game center<br>• Remove Super QQ Show<br>• Remove telemetry libraries<br>• Remove miscellaneous extras |
 
 </details>

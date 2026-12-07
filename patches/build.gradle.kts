@@ -2,12 +2,12 @@ group = "app.lostprc"
 
 patches {
     about {
-        name = "QQ Lite Patches"
-        description = "Morphe patches that slim down QQ (com.tencent.mobileqq)"
-        source = "git@github.com:LostPRC/qq-lite-patches.git"
-        author = "LostPRC"
+        name = "QQ English Patches"
+        description = "English UI for QQ 9.3.95 and Slim QQ for 9.3.75"
+        source = "git@github.com:paparei/qq-english-patches.git"
+        author = "paparei, LostPRC"
         contact = "na"
-        website = "https://github.com/LostPRC/qq-lite-patches"
+        website = "https://github.com/paparei/qq-english-patches"
         license = "GPLv3"
     }
 }
