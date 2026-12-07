@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "patches": [
     {
       "name": "English UI",
@@ -32,6 +32,33 @@
     {
       "name": "Google Translate",
       "description": "Adds a text message menu action that asks before sending selected text to the Google Translate website in a QQ dialog.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.tencent.mobileqq",
+          "name": "QQ",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#12B7F5",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "9.3.95",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Offline inline translate",
+      "description": "Translates selected message text on device and shows a dismissible translation below the original bubble.",
       "default": false,
       "category": null,
       "compatiblePackages": [

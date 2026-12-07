@@ -11,17 +11,19 @@ import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.immutable.ImmutableField
 
-private const val COMPONENT = "Lcom/tencent/mobileqq/aio/msglist/holder/component/text/AIOTextContentComponent;"
-private const val ITEM = "Lcom/tencent/qqnt/aio/menu/bd;"
-private const val MESSAGE = "Lcom/tencent/mobileqq/aio/msg/AIOMsgItem;"
-private const val CONTENT = "Lcom/tencent/mobileqq/aio/msg/TextMsgContent;"
+internal const val COMPONENT = "Lcom/tencent/mobileqq/aio/msglist/holder/component/text/AIOTextContentComponent;"
+internal const val ITEM = "Lcom/tencent/qqnt/aio/menu/bd;"
+internal const val MESSAGE = "Lcom/tencent/mobileqq/aio/msg/AIOMsgItem;"
+internal const val CONTENT = "Lcom/tencent/mobileqq/aio/msg/TextMsgContent;"
 private const val FLAG = "$ITEM->lostprcGoogleTranslate:Z"
 private const val OPEN = "Lapp/lostprc/extension/GoogleTranslate;->open(Landroid/content/Context;Ljava/lang/String;)V"
 
-private fun MutableMethod.anchor(reference: String): Int {
+internal fun MutableMethod.anchor(reference: String, before: Int = implementation!!.instructions.size): Int {
     val code = implementation!!.instructions
-    return code.indices.single { (code[it] as? ReferenceInstruction)?.reference?.toString() == reference }
+    return (0 until before).single { (code[it] as? ReferenceInstruction)?.reference?.toString() == reference }
 }
+
+internal val translateExtension = bytecodePatch { extendWith("extensions/extension.mpe") }
 
 @Suppress("unused")
 val googleTranslatePatch = bytecodePatch(
@@ -30,7 +32,7 @@ val googleTranslatePatch = bytecodePatch(
     default = false,
 ) {
     compatibleWith(COMPATIBILITY_QQ_ENGLISH) // Only the inspected QQ 9.3.95 layout.
-    extendWith("extensions/extension.mpe")
+    dependsOn(translateExtension)
 
     execute {
         val item = mutableClassDefBy(ITEM)
@@ -45,7 +47,7 @@ val googleTranslatePatch = bytecodePatch(
         val constructor = "$ITEM-><init>(Landroid/content/Context;$MESSAGE)V"
         val bind = "$ITEM->l(Lmt3/c;)V"
         val append = menu.anchor("Ljava/util/ArrayList;->addAll(Ljava/util/Collection;)Z")
-        check(menu.implementation!!.registerCount == 16 && menu.anchor(constructor) < menu.anchor(bind) && menu.anchor(bind) < append)
+        check(menu.implementation!!.registerCount == 16 && menu.anchor(constructor, append) < menu.anchor(bind, append))
         menu.addInstructions(append + 1, """
             new-instance v1, $ITEM
             invoke-virtual {p0}, Lcom/tencent/mvi/mvvm/framework/FrameworkVB;->getMContext()Landroid/content/Context;
