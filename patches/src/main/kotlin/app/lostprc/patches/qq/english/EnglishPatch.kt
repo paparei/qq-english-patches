@@ -3,6 +3,7 @@ package app.lostprc.patches.qq.english
 import app.lostprc.patches.shared.Constants.COMPATIBILITY_QQ_ENGLISH
 import app.morphe.patcher.patch.resourcePatch
 import org.w3c.dom.Element
+import org.w3c.dom.Node
 import java.util.Properties
 import java.util.logging.Logger
 
@@ -28,13 +29,21 @@ val englishPatch = resourcePatch(
         // plurals/string-arrays and text hardcoded in dex, native NT kernel or H5 pages stay Chinese.
         var replaced = 0
         document("res/values/strings.xml").use { document ->
-            val strings = document.getElementsByTagName("string")
-            for (i in 0 until strings.length) {
-                val element = strings.item(i) as Element
-                // Leave styled strings intact rather than flattening spans and links.
-                if (element.getElementsByTagName("*").length != 0) continue
+            // A live getElementsByTagName list can rescan earlier strings after each edit.
+            var node = document.documentElement.firstChild
+            while (node != null) {
+                val element = node as? Element
+                node = node.nextSibling
+                if (element?.tagName != "string") continue
                 val english = translations.getProperty(element.getAttribute("name")) ?: continue
-                element.textContent = escape(english)
+                val first = element.firstChild
+                if (first != null && first.nodeType == Node.TEXT_NODE && first.nextSibling == null) {
+                    first.nodeValue = escape(english)
+                } else {
+                    // Preserve inline spans rather than flattening styled text.
+                    if (element.getElementsByTagName("*").length != 0) continue
+                    element.textContent = escape(english)
+                }
                 replaced++
             }
         }
